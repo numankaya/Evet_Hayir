@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evet mi Hayır mı? - Karar Ver!</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Ana Sayfa -->
+        <div id="main-page" class="page active">
+            <h1>🤔 Evet mi Hayır mı?</h1>
+            <p class="subtitle">Hangi durumla karşılaşmak istiyorsun?</p>
+            
+            <div class="scenario-buttons">
+                <button class="scenario-btn" onclick="startScenario('dog-donation')">
+                    🐕 Köpek Bağışı
+                    <span class="scenario-desc">Sevimli köpeklere yardım et!</span>
+                </button>
+                
+                <button class="scenario-btn" onclick="startScenario('video-like')">
+                    👍 Video Beğenme
+                    <span class="scenario-desc">Sadece bir beğeni istiyor!</span>
+                </button>
+                
+                <button class="scenario-btn" onclick="startScenario('netflix')">
+                    🎬 Netflix İptal
+                    <span class="scenario-desc">Üyeliğini iptal etmeye çalış!</span>
+                </button>
+                
+                <button class="scenario-btn" onclick="startScenario('apology')">
+                    💔 Özür Dileme
+                    <span class="scenario-desc">Sevgilinden özür dile!</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Senaryo Sayfası -->
+        <div id="scenario-page" class="page">
+            <div class="scenario-content">
+                <div class="question-area">
+                    <h2 id="question-text">Soru yükleniyor...</h2>
+                    <div class="character">
+                        <div id="character-emoji">🤖</div>
+                        <div id="character-mood"></div>
+                    </div>
+                </div>
+                
+                <div class="button-area">
+                    <button id="yes-btn" class="choice-btn yes-btn" onclick="handleChoice('yes')">
+                        <span id="yes-text">Evet</span>
+                    </button>
+                    <button id="no-btn" class="choice-btn no-btn" onclick="handleChoice('no')">
+                        <span id="no-text">Hayır</span>
+                    </button>
+                </div>
+                
+                <div class="progress-bar">
+                    <div id="progress-fill"></div>
+                </div>
+                
+                <button class="back-btn" onclick="goBack()">← Ana Sayfaya Dön</button>
+            </div>
+        </div>
+
+        <!-- Final Sayfası -->
+        <div id="final-page" class="page">
+            <div class="final-content">
+                <div id="final-message">
+                    <h2 id="final-title">Sonuç</h2>
+                    <div id="final-emoji">🎉</div>
+                    <p id="final-text">Mesaj yükleniyor...</p>
+                </div>
+                
+                <div class="final-buttons">
+                    <button class="final-btn" onclick="restartScenario()">🔄 Tekrar Dene</button>
+                    <button class="final-btn" onclick="goToMain()">🏠 Ana Sayfa</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
